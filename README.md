@@ -6,6 +6,14 @@ Für alle Sprungziele und Unterseiten die Ausgabe über HTTP öffnen. Die Naviga
 
 Die Startseite liegt in `index.template.html`, die Unterseiten in `pages/` und die Gestaltung in `dist/styles.css`. `build.mjs` erzeugt die gemeinsamen Kopf- und Fußleisten. Der Build übernimmt das App-Ziel aus `site.config.json` für beide Links und schreibt `dist/index.html`. Der öffentliche App-Feed und das TikTok-Profil sind externe Ziele. Alle visuellen Inhalte der Landingpage werden lokal ausgeliefert.
 
+## Auf Netlify veröffentlichen
+
+Im Netlify-Dashboard **Add new project → Import a Git repository → GitHub** wählen und das private Repository `INTLYSTSOLUTION/Website-Around` freigeben. Als Produktionsbranch `main` wählen. Das Basisverzeichnis ist der Repository-Stamm. Netlify übernimmt Node.js 24, `npm run build` und das Ausgabeverzeichnis `dist` aus `netlify.toml`. Nach der ersten Veröffentlichung lösen neue Commits auf `main` weitere Deployments aus.
+
+Für einen manuellen Upload den fertigen Ordner `dist` auf [Netlify Drop](https://app.netlify.com/drop) ziehen. Er enthält die Startseite, fünf direkt aufrufbare Unterseiten und alle lokalen Medien. Nach eigenen Änderungen zuerst `npm run build` ausführen.
+
+Die App-Adresse steht in `site.config.json`. Für eine andere Zieladresse in Netlify die Build-Variable `AROUND_APP_URL` auf die vollständige HTTPS-Adresse der App setzen und neu bauen. Die App-Buttons nutzen diese Adresse, der Chat-Link deren Pfad `/chats`. Vor dem öffentlichen Start die offenen Betreiber- und Kontaktangaben in `pages/impressum.html` und `pages/datenschutz.html` vervollständigen.
+
 ## Schriftanimation
 
 Der erste Bildschirm beginnt weiß. Nach 220 ms setzt der erste Buchstabe ein. Der Build setzt die Buchstaben an ihre endgültigen Positionen und gibt den Kommas längere Pausen. Der Punkt schließt die Schreibbewegung nach rund zwei Sekunden ab. Frühes Scrollen beschleunigt das noch laufende Schreiben.

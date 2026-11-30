@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('./', import.meta.url);
 const config = JSON.parse(await readFile(new URL('site.config.json', root), 'utf8'));
-const appUrl = new URL(config.appUrl);
+const appUrl = new URL(process.env.AROUND_APP_URL?.trim() || config.appUrl);
 if (appUrl.protocol !== 'https:' || appUrl.username || appUrl.password) {
   throw new Error('appUrl muss eine öffentliche HTTPS-Adresse sein.');
 }
