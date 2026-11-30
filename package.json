@@ -1,0 +1,8 @@
+{
+  "name": "around-hamburg",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  }
+}

@@ -1,0 +1,25 @@
+.water-page { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-content: center; }
+.water-copy .water-place { margin: 0 0 20px; color: #bdbdbd; font-size: .9rem; font-weight: 570; }
+.water-copy h1 { font-size: clamp(3.8rem, 6.35vw, 6.1rem); }
+.water-copy > p:not(.water-place) { max-width: 31ch; }
+.route-stage { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #f7f7f3; border-radius: 12px; }
+.route-stage img, .route-stage video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.route-stage video { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.route-stage.show-video video { opacity: 1; }
+.route-controls { display: flex; gap: 16px; align-items: center; min-height: 52px; }
+.route-controls[hidden] { display: none; }
+.route-toggle { display: inline-flex; align-items: center; gap: .65em; padding: 0 .15em; min-height: 48px; color: #f7f7f3; border: 0; background: transparent; font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.route-toggle:hover .route-label { text-decoration: underline; text-underline-offset: 4px; }
+.route-toggle:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.route-icon { width: .8em; height: .8em; display: inline-block; background: currentColor; clip-path: polygon(9% 0, 95% 50%, 9% 100%); }
+.route-toggle[data-playing] .route-icon { clip-path: polygon(0 0, 33% 0, 33% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0); }
+.route-progress { position: relative; height: 2px; flex: 1; background: #464646; }
+.route-progress i { position: absolute; inset: 0; background: #eee; transform-origin: left center; transform: scaleX(var(--film-progress, 0)); }
+.route-clock { font-variant-numeric: tabular-nums; font-size: .875rem; min-width: 3ch; }
+.route-clock:empty { display: none; }
+.route-error:not(:empty) { display: block; padding-block: 6px; }
+@media (max-width: 767px) {
+  .water-page { grid-template-columns: minmax(0, 1fr); }
+  .water-copy h1 { font-size: clamp(3.45rem, 13.6vw, 5.3rem); }
+  .water-copy .water-place { margin-bottom: 14px; }
+}

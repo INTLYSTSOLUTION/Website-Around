@@ -1,0 +1,40 @@
+.clock-story {
+  --clock-travel: 120svh;
+  --clock-header: var(--header-offset, var(--bar-height));
+  --clock-height: calc(100svh - var(--clock-header));
+  scroll-margin-top: var(--clock-header);
+}
+.clock-story.is-animated::after { content: ""; display: block; height: var(--clock-travel); }
+.is-animated > .clock-stage {
+  position: sticky; top: var(--clock-header); isolation: isolate;
+  overflow: clip; background: #0b0b0b; min-height: var(--clock-height);
+}
+.is-animated .meeting-time {
+  position: absolute; inset: 0 0 auto; z-index: 1; background: transparent;
+  pointer-events: none;
+}
+.is-animated .clock-face { position: relative; }
+.clock-play {
+  position: absolute; left: 0; bottom: clamp(.5rem, 4svh, 2.5rem);
+  border: 1px solid #666; border-radius: 99px; color: white; background: #0b0b0b;
+  font-family: inherit; font-size: .9375rem; font-weight: 600; line-height: 1.15;
+  min-height: 44px; padding: .65rem 1.2rem; cursor: pointer; pointer-events: auto;
+}
+.clock-play:not([hidden]) { display: inline-flex; align-items: center; gap: .7em; }
+.clock-play::before {
+  content: ''; border-block: .32em solid transparent; border-left: .48em solid currentColor;
+}
+.clock-play:hover, .clock-play:focus-visible { border-color: white; }
+.clock-play:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.is-animated .conversation-layout {
+  min-height: var(--clock-height); align-content: center;
+  padding-block: clamp(1.5rem, 4svh, 4rem); border-top-color: transparent;
+}
+.is-animated .clock-pair { transform-origin: 50% 84%; }
+.is-animated .clock-colon i { transform-origin: center; }
+@media (max-width: 767px) {
+  .clock-story { --clock-travel: 95svh; }
+  .is-animated .clock-pair:first-child { transform-origin: 50% 100%; }
+  .is-animated .clock-pair:last-child { transform-origin: 50% 0%; }
+  .is-animated .conversation-layout { row-gap: 1.25rem; }
+}
