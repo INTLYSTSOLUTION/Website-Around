@@ -11,8 +11,11 @@ const alsterChat = (await readFile(new URL('pages/alster-chat.fragment.html', ro
 const target = appUrl.href.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 const chatTarget = new URL('/chats', appUrl).href;
 const destinations = [
+  ['/hamburg/', 'Hamburg'],
   ['/treffen/', 'Treffen'],
+  ['/erstes-mal/', 'Erstes Mal'],
   ['/gruppenchat/', 'Gruppenchat'],
+  ['/ideen/', 'Ideen'],
   ['/am-wasser/', 'Film am Wasser']
 ];
 function currentPage(path, href) {
@@ -61,6 +64,9 @@ const page = template.replaceAll('{{APP_URL}}', target).replace('{{ALSTER_CHAT}}
   .replace('<i class="baseline"></i>.', () => '<i class="baseline"></i>' + writeLetters('.'));
 await writeFile(new URL('dist/index.html', root), page);
 for (const [slug, title, description] of [
+  ['hamburg', 'Nur in Hamburg', 'Entdecke die Startstadt von Around mit Beispielen aus Ottensen und von der Alster.'],
+  ['erstes-mal', 'Dein erstes Treffen', 'So wählst du dein erstes Treffen in Hamburg und findest einen Einstieg in die Gruppe.'],
+  ['ideen', 'Ideen teilen', 'Wie zwei Menschen im Gruppenchat aus einer Fotoidee einen gemeinsamen Plan machen.'],
   ['treffen', 'Treffen', 'Kaffee in Ottensen oder eine Laufrunde an der Alster. Entdecke zwei Beispiele aus dem Hamburger Around-Feed.'],
   ['gruppenchat', 'Gruppenchat', 'Lies das Gespräch des Alster Run Club und finde einen ersten Satz für deinen eigenen Gruppenchat.'],
   ['am-wasser', 'Am Wasser', 'Wie aus fünf Kilometern eine gemeinsame Alsterrunde wird.'],
@@ -70,16 +76,17 @@ for (const [slug, title, description] of [
   const path = '/' + slug + '/';
   const content = (await readFile(new URL('pages/' + slug + '.html', root), 'utf8'))
     .replaceAll('{{APP_URL}}', target).replaceAll('{{CHAT_URL}}', chatTarget).replace('{{ALSTER_CHAT}}', alsterChat);
-  const discoveryStyle = ['treffen', 'gruppenchat'].includes(slug) ? '<link rel="stylesheet" href="/entdecken.css">' : '';
+  const discoveryStyle = ['hamburg', 'treffen', 'gruppenchat', 'erstes-mal', 'ideen'].includes(slug) ? '<link rel="stylesheet" href="/entdecken.css">' : '';
   const waterAssets = slug === 'am-wasser'
     ? '<link rel="stylesheet" href="/alsterrunde.css"><script defer src="/wasserfilm.js"></script>' : '';
+  const clockAssets = slug === 'gruppenchat' ? '<link rel="stylesheet" href="/clock.css"><script defer src="/vendor/gsap.min.js"></script><script defer src="/vendor/ScrollTrigger.min.js"></script><script defer src="/motion-policy.js"></script><script defer src="/clock.js"></script>' : '';
   const html = `<!doctype html>
 <html lang="de"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0b0b">
   <title>${title} · Around Hamburg</title><meta name="description" content="${description}">
-  <link rel="stylesheet" href="/styles.css"><script defer src="/navigation.js"></script>${discoveryStyle}${waterAssets}
+  <link rel="stylesheet" href="/styles.css"><script defer src="/navigation.js"></script>${discoveryStyle}${waterAssets}${clockAssets}<link rel="stylesheet" href="/wegweiser.css">
 </head><body class="subpage"><a class="skip" href="#inhalt">Zum Inhalt</a>
   ${header(path)}
   <main id="inhalt" tabindex="-1">${content}</main>

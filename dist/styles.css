@@ -245,7 +245,7 @@ a.brand { display: inline-flex; align-items: center; min-height: 44px; text-deco
 .legal-page p { max-width: 66ch; color: #ccc; }
 .legal-page h2 { margin: 0 0 6px; font-size: 1.4rem; letter-spacing: -.025em; }
 @media (max-width: 767px) { :root { --bar-height: 70px; } }
-@container navigation (max-width: 47.9375em) {
+@container navigation (max-width: 64em) {
   .bar { justify-content: space-between; gap: 8px; }
   .bar .brand { font-size: clamp(29px, 8.7vw, 42px); }
   .bar .desktop-nav { display: none; }

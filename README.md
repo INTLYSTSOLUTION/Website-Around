@@ -10,7 +10,7 @@ Die Startseite liegt in `index.template.html`, die Unterseiten in `pages/` und d
 
 Im Netlify-Dashboard **Add new project → Import a Git repository → GitHub** wählen und das private Repository `INTLYSTSOLUTION/Website-Around` freigeben. Als Produktionsbranch `main` wählen. Das Basisverzeichnis ist der Repository-Stamm. Netlify übernimmt Node.js 24, `npm run build` und das Ausgabeverzeichnis `dist` aus `netlify.toml`. Nach der ersten Veröffentlichung lösen neue Commits auf `main` weitere Deployments aus.
 
-Für einen manuellen Upload den fertigen Ordner `dist` auf [Netlify Drop](https://app.netlify.com/drop) ziehen. Er enthält die Startseite, fünf direkt aufrufbare Unterseiten und alle lokalen Medien. Nach eigenen Änderungen zuerst `npm run build` ausführen.
+Für einen manuellen Upload den fertigen Ordner `dist` auf [Netlify Drop](https://app.netlify.com/drop) ziehen. Er enthält die Startseite, acht direkt aufrufbare Unterseiten und alle lokalen Medien. Nach eigenen Änderungen zuerst `npm run build` ausführen.
 
 Die App-Adresse steht in `site.config.json`. Für eine andere Zieladresse in Netlify die Build-Variable `AROUND_APP_URL` auf die vollständige HTTPS-Adresse der App setzen und neu bauen. Die App-Buttons nutzen diese Adresse, der Chat-Link deren Pfad `/chats`. Vor dem öffentlichen Start die offenen Betreiber- und Kontaktangaben in `pages/impressum.html` und `pages/datenschutz.html` vervollständigen.
 

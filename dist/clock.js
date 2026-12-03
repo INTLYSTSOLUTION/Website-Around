@@ -144,6 +144,23 @@
       showClock() { stopPlayback(); go(trigger.start); },
       get progress() { return state.progress; }
     };
+    function openExample() {
+      if (location.hash === '#beispiel') {
+        showChat();
+        copy.querySelector('h2').focus({ preventScroll: true });
+      }
+    }
+    const exampleLink = document.querySelector('a[href="#beispiel"]');
+    function readExample(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (location.hash !== '#beispiel') history.pushState(null, '', '#beispiel');
+      openExample();
+    }
+    exampleLink?.addEventListener('click', readExample);
+    window.addEventListener('hashchange', openExample);
+    window.addEventListener('pageshow', openExample);
+    const exampleFrame = requestAnimationFrame(openExample);
     play.addEventListener('click', playThrough);
     const interrupts = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
     for (const type of interrupts) window.addEventListener(type, stopPlayback, { passive: true });
@@ -174,6 +191,10 @@
       observer?.disconnect();
       document.fonts?.removeEventListener('loadingdone', refreshFontGeometry);
       chat.removeEventListener('focusin', onFocus);
+      cancelAnimationFrame(exampleFrame);
+      exampleLink?.removeEventListener('click', readExample);
+      window.removeEventListener('hashchange', openExample);
+      window.removeEventListener('pageshow', openExample);
       play.removeEventListener('click', playThrough);
       for (const type of interrupts) window.removeEventListener(type, stopPlayback);
       window.removeEventListener('pagehide', stopPlayback);
